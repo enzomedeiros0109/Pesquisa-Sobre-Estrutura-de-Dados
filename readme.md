@@ -2,6 +2,8 @@
 
 Este projeto contém implementações, testes de desempenho e aplicações práticas de diversas Estruturas de Dados desenvolvidas em Java.
 
+> **AVISO** > Essa pesquisa é resultado de um trabalho para a cadeira de Estrutura de Dados, erros podem ter sido cometidos.
+> 
 > **AVISO** > Para garantir que o projeto execute sem erros de compilação ou de pacotes, siga as instruções de configuração via IDE abaixo.
 
 ---
@@ -36,11 +38,5 @@ Localizadas em: `src/aplicacoes/`
 * **Simulação de Atendimento:** `SimulacaoAtendimento.java`
 * **Gerenciador de Histórico:** `GerenciadorDeHistorico.java`
 * **Manipulação Recursiva Listas:** `DuplamenteEncadeadaRecursiva.java` e `SimplesmenteEncadeadaRecursiva.java`. Não possui main e apenas modifica os métodos para que usem recursividade
-
----
-
-## Aviso Importante
-
- Algumas classes dentro de `aplicacoes` foram projetadas para demonstrar comportamentos específicos (como recursividade em listas), conforme detalhado no relatório.
 
 ---
