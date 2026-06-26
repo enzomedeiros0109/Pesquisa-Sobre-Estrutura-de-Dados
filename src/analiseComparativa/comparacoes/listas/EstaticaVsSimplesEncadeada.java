@@ -1,6 +1,5 @@
 package analiseComparativa.comparacoes.listas;
 
-import tads.fila.FilaDinamica;
 import tads.listas.encadeadas.ListaSimplesmenteEncadeada;
 import tads.listas.estaticas.ListaEstatica;
 
@@ -16,7 +15,7 @@ public class EstaticaVsSimplesEncadeada {
         };
 
         estatica(entradas);
-        dinamica(entradas);
+        encadeada(entradas);
     }
 
     static void estatica(int[] entradas){
@@ -27,9 +26,9 @@ public class EstaticaVsSimplesEncadeada {
 
             System.out.println("ENTRADA: " + entrada + "\n");
 
-            System.gc();
-
             Runtime runtime = Runtime.getRuntime();
+
+            estabilizarMemoria();
             long memoriaInicial = runtime.totalMemory() - runtime.freeMemory();
             long tempoInicial = System.nanoTime();
 
@@ -40,6 +39,7 @@ public class EstaticaVsSimplesEncadeada {
             }
 
             long tempoFinal = System.nanoTime();
+            estabilizarMemoria();
             long memoriaFinal = runtime.totalMemory() - runtime.freeMemory();
 
             long tempoTotal = tempoFinal - tempoInicial;
@@ -52,8 +52,7 @@ public class EstaticaVsSimplesEncadeada {
             System.out.println("Consumo total de memória (Bytes): " + memoriaTotal);
             System.out.println("\n");
 
-            System.gc();
-
+            estabilizarMemoria();
             memoriaInicial = runtime.totalMemory() - runtime.freeMemory();
             tempoInicial = System.nanoTime();
 
@@ -62,6 +61,8 @@ public class EstaticaVsSimplesEncadeada {
             }
 
             tempoFinal = System.nanoTime();
+
+            estabilizarMemoria();
             memoriaFinal = runtime.totalMemory() - runtime.freeMemory();
 
             tempoTotal = tempoFinal - tempoInicial;
@@ -76,7 +77,7 @@ public class EstaticaVsSimplesEncadeada {
 
     }
 
-    static void dinamica(int[] entradas) {
+    static void encadeada(int[] entradas) {
 
         System.out.println("\n--- LISTA SIMPLESMENTE ENCADEADA ---\n");
 
@@ -84,19 +85,20 @@ public class EstaticaVsSimplesEncadeada {
 
             System.out.println("ENTRADA: " + entrada + "\n");
 
-            System.gc();
-
             Runtime runtime = Runtime.getRuntime();
+
+            estabilizarMemoria();
             long memoriaInicial = runtime.totalMemory() - runtime.freeMemory();
             long tempoInicial = System.nanoTime();
 
-            ListaSimplesmenteEncadeada listaDinamica = new ListaSimplesmenteEncadeada();
+            ListaSimplesmenteEncadeada listaEncadeada = new ListaSimplesmenteEncadeada();
 
             for (int i = 0; i < entrada; i++) {
-                listaDinamica.add(i);
+                listaEncadeada.add(i);
             }
 
             long tempoFinal = System.nanoTime();
+            estabilizarMemoria();
             long memoriaFinal = runtime.totalMemory() - runtime.freeMemory();
 
             long tempoTotal = tempoFinal - tempoInicial;
@@ -109,16 +111,17 @@ public class EstaticaVsSimplesEncadeada {
             System.out.println("Consumo total de memória (Bytes): " + memoriaTotal);
             System.out.println("\n");
 
-            System.gc();
-
+            estabilizarMemoria();
             memoriaInicial = runtime.totalMemory() - runtime.freeMemory();
             tempoInicial = System.nanoTime();
 
             for (int i = 0; i < entrada; i++) {
-                listaDinamica.remove(i);
+                listaEncadeada.remove(i);
             }
 
             tempoFinal = System.nanoTime();
+
+            estabilizarMemoria();
             memoriaFinal = runtime.totalMemory() - runtime.freeMemory();
 
             tempoTotal = tempoFinal - tempoInicial;
@@ -129,6 +132,14 @@ public class EstaticaVsSimplesEncadeada {
             System.out.println("Tempo de execução (nanossegundos): " + tempoTotal);
             System.out.println("Consumo total de memória (Bytes): " + memoriaTotal);
             System.out.println("\n\n");
+        }
+    }
+
+    static void estabilizarMemoria(){
+        for (int i = 0; i < 5; i++){
+            System.gc();
+            try { Thread.sleep(50); }
+            catch (InterruptedException e) { Thread.currentThread().interrupt(); }
         }
     }
 }
