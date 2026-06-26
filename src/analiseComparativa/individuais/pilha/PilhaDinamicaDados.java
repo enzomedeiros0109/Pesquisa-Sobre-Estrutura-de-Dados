@@ -22,19 +22,20 @@ public class PilhaDinamicaDados {
 
             System.out.println("ENTRADA: " + entrada + "\n");
 
-            System.gc();
-
             Runtime runtime = Runtime.getRuntime();
+
+            estabilizarMemoria();
             long memoriaInicial = runtime.totalMemory() - runtime.freeMemory();
             long tempoInicial = System.nanoTime();
 
-            PilhaDinamica pilhaEstatica = new PilhaDinamica();
+            PilhaDinamica pilhaDinamica = new PilhaDinamica();
 
             for (int i = 0; i < entrada; i++){
-                pilhaEstatica.inserir(i);
+                pilhaDinamica.inserir(i);
             }
 
             long tempoFinal = System.nanoTime();
+            estabilizarMemoria();
             long memoriaFinal = runtime.totalMemory() - runtime.freeMemory();
 
             long tempoTotal = tempoFinal - tempoInicial;
@@ -47,16 +48,17 @@ public class PilhaDinamicaDados {
             System.out.println("Consumo total de memória (Bytes): " + memoriaTotal);
             System.out.println("\n");
 
-            System.gc();
-
+            estabilizarMemoria();
             memoriaInicial = runtime.totalMemory() - runtime.freeMemory();
             tempoInicial = System.nanoTime();
 
             for (int i = 0; i < entrada; i++){
-                pilhaEstatica.remover();
+                pilhaDinamica.remover();
             }
 
             tempoFinal = System.nanoTime();
+
+            estabilizarMemoria();
             memoriaFinal = runtime.totalMemory() - runtime.freeMemory();
 
             tempoTotal = tempoFinal - tempoInicial;
@@ -67,6 +69,14 @@ public class PilhaDinamicaDados {
             System.out.println("Tempo de execução (nanossegundos): " + tempoTotal);
             System.out.println("Consumo total de memória (Bytes): " + memoriaTotal);
             System.out.println("\n\n");
+        }
+    }
+
+    static void estabilizarMemoria(){
+        for (int i = 0; i < 5; i++){
+            System.gc();
+            try { Thread.sleep(50); }
+            catch (InterruptedException e) { Thread.currentThread().interrupt(); }
         }
     }
 }
