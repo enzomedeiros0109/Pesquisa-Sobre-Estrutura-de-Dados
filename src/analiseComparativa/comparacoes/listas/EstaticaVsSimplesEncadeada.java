@@ -22,6 +22,12 @@ public class EstaticaVsSimplesEncadeada {
 
         System.out.println("\n--- LISTA ESTÁTICA ---\n");
 
+        // Aquecimento JVM
+        ListaEstatica aquecimento = new ListaEstatica(1000);
+        for (int i = 0; i < 1000; i++) aquecimento.add(i);
+        for (int i = 0; i < 1000; i++) aquecimento.remove(i);
+        aquecimento = null;
+
         for (int entrada : entradas){
 
             System.out.println("ENTRADA: " + entrada + "\n");
@@ -80,6 +86,12 @@ public class EstaticaVsSimplesEncadeada {
     static void encadeada(int[] entradas) {
 
         System.out.println("\n--- LISTA SIMPLESMENTE ENCADEADA ---\n");
+
+        // Aquecimento JVM
+        ListaSimplesmenteEncadeada aquecimento = new ListaSimplesmenteEncadeada();
+        for (int i = 0; i < 1000; i++) aquecimento.add(i);
+        for (int i = 0; i < 1000; i++) aquecimento.remove(i);
+        aquecimento = null;
 
         for (int entrada : entradas) {
 

@@ -18,6 +18,12 @@ public class FilaDinamicaDados {
     static void analisarDados(int[] entradas){
         System.out.println("\n--- FILA DINÂMICA ---\n");
 
+        // Aquecimento JVM
+        FilaDinamica aquecimento = new FilaDinamica();
+        for (int i = 0; i < 1000; i++) aquecimento.enqueue(i);
+        for (int i = 0; i < 1000; i++) aquecimento.dequeue();
+        aquecimento = null;
+
         for (int entrada : entradas){
 
             System.out.println("ENTRADA: " + entrada + "\n");

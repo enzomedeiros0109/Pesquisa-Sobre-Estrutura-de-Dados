@@ -22,6 +22,12 @@ public class EstaticaVsDuplaEncadeada {
 
         System.out.println("\n--- LISTA ESTÁTICA ---\n");
 
+        // Aquecimento JVM
+        ListaEstatica aquecimento = new ListaEstatica(1000);
+        for (int i = 0; i < 1000; i++) aquecimento.add(i);
+        for (int i = 0; i < 1000; i++) aquecimento.remove(i);
+        aquecimento = null;
+
         for (int entrada : entradas){
 
             System.out.println("ENTRADA: " + entrada + "\n");
@@ -80,6 +86,12 @@ public class EstaticaVsDuplaEncadeada {
     static void encadeada(int[] entradas) {
 
         System.out.println("\n--- LISTA DUPLAMENTE ENCADEADA ---\n");
+
+        // Aquecimento JVM
+        ListaDuplamenteEncadeada aquecimento = new ListaDuplamenteEncadeada();
+        for (int i = 0; i < 1000; i++) aquecimento.add(i);
+        for (int i = 0; i < 1000; i++) aquecimento.remove(i);
+        aquecimento = null;
 
         for (int entrada : entradas) {
 

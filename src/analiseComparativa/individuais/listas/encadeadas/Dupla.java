@@ -18,6 +18,12 @@ public class Dupla {
     static void analisarDados(int[] entradas){
         System.out.println("\n--- DUPLAMENTE ENCADEADA ---\n");
 
+        // Aquecimento JVM
+        ListaDuplamenteEncadeada aquecimento = new ListaDuplamenteEncadeada();
+        for (int i = 0; i < 1000; i++) aquecimento.add(i);
+        for (int i = 0; i < 1000; i++) aquecimento.remove(i);
+        aquecimento = null;
+
         for (int entrada : entradas){
 
             System.out.println("ENTRADA: " + entrada + "\n");

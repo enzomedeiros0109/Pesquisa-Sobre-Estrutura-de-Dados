@@ -18,6 +18,12 @@ public class PilhaDinamicaDados {
     static void analisarDados(int[] entradas){
         System.out.println("\n--- PILHA DINÂMICA ---\n");
 
+        // Aquecimento JVM
+        PilhaDinamica aquecimento = new PilhaDinamica();
+        for (int i = 0; i < 1000; i++) aquecimento.inserir(i);
+        for (int i = 0; i < 1000; i++) aquecimento.remover();
+        aquecimento = null;
+
         for (int entrada : entradas){
 
             System.out.println("ENTRADA: " + entrada + "\n");

@@ -18,6 +18,12 @@ public class PilhaEstaticaDados {
     static void analisarDados(int[] entradas){
         System.out.println("\n--- PILHA ESTÁTICA ---\n");
 
+        // Aquecimento JVM
+        PilhaEstatica aquecimento = new PilhaEstatica(1000);
+        for (int i = 0; i < 1000; i++) aquecimento.push(i);
+        for (int i = 0; i < 1000; i++) aquecimento.pop();
+        aquecimento = null;
+
         for (int entrada : entradas){
 
             System.out.println("ENTRADA: " + entrada + "\n");
