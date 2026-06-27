@@ -18,6 +18,12 @@ public class SimplesOrdenada {
     static void analisarDados(int[] entradas){
         System.out.println("\n--- SIMPLESMENTE ENCADEADA ORDENADA ---\n");
 
+        // Aquecimento JVM
+        ListaSimplesmenteEncadeadaOrdenada aquecimento = new ListaSimplesmenteEncadeadaOrdenada();
+        for (int i = 0; i < 1000; i++) aquecimento.add(i);
+        for (int i = 0; i < 1000; i++) aquecimento.remove(i);
+        aquecimento = null;
+
         for (int entrada : entradas){
 
             System.out.println("ENTRADA: " + entrada + "\n");
